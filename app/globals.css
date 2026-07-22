@@ -198,3 +198,9 @@ button { color: inherit; }
   .coach-panel { right: 12px; bottom: 84px; width: calc(100vw - 24px); }
   .coach-fab { right: 16px; bottom: 18px; }
 }
+.coach-phone { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--white); }
+.coach-phone input { flex: 1; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 13px; outline: none; }
+.coach-phone input:focus { border-color: var(--sage); }
+.coach-phone-status { min-width: 0; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.coach-phone-status.saved { color: var(--sage-dark); }
+.coach-phone-status.invalid { color: #8a4b2d; }

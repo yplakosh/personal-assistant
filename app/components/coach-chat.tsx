@@ -11,8 +11,33 @@ export default function CoachChat({ onDataChanged }: { onDataChanged: () => void
   ]);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [phoneStatus, setPhoneStatus] = useState<"idle" | "saving" | "saved" | "invalid">("idle");
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    fetch("/api/settings")
+      .then((res) => res.json() as Promise<{ phoneNumber?: string }>)
+      .then((data) => setPhone(data.phoneNumber ?? ""))
+      .catch(() => {});
+  }, []);
+
+  async function savePhone() {
+    setPhoneStatus("saving");
+    try {
+      const res = await fetch("/api/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phoneNumber: phone.trim() }),
+      });
+      if (!res.ok) throw new Error();
+      setPhoneStatus("saved");
+      window.setTimeout(() => setPhoneStatus("idle"), 2000);
+    } catch {
+      setPhoneStatus("invalid");
+    }
+  }
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
@@ -60,6 +85,19 @@ export default function CoachChat({ onDataChanged }: { onDataChanged: () => void
             </div>
             <button className="close-button" type="button" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </header>
+          <div className="coach-phone">
+            <input
+              value={phone}
+              onChange={(event) => { setPhone(event.target.value); setPhoneStatus("idle"); }}
+              onBlur={() => { if (phone.trim()) void savePhone(); }}
+              placeholder="Your phone for calls, e.g. +15551234567"
+              inputMode="tel"
+              aria-label="Phone number the coach can call"
+            />
+            <span className={`coach-phone-status ${phoneStatus}`} aria-live="polite">
+              {phoneStatus === "saving" ? "Saving…" : phoneStatus === "saved" ? "Saved" : phoneStatus === "invalid" ? "Use +1555… format" : ""}
+            </span>
+          </div>
           <div className="coach-log" ref={logRef} role="log" aria-live="polite">
             {messages.map((message, index) => (
               <p key={index} className={`coach-bubble ${message.role}${message.error ? " error" : ""}`}>

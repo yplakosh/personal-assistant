@@ -113,9 +113,14 @@ export const requestCall = createTool({
     const apiKey = process.env.VAPI_API_KEY;
     const assistantId = process.env.VAPI_ASSISTANT_ID;
     const phoneNumberId = process.env.VAPI_PHONE_NUMBER_ID;
-    const userNumber = process.env.USER_PHONE_NUMBER;
-    if (!apiKey || !assistantId || !phoneNumberId || !userNumber) {
-      return { ok: false, error: "VAPI is not configured yet (need VAPI_API_KEY, VAPI_ASSISTANT_ID, VAPI_PHONE_NUMBER_ID, USER_PHONE_NUMBER in mastra/.env)." };
+    if (!apiKey || !assistantId || !phoneNumberId) {
+      return { ok: false, error: "VAPI is not configured yet (need VAPI_API_KEY, VAPI_ASSISTANT_ID, VAPI_PHONE_NUMBER_ID in mastra/.env)." };
+    }
+    // the user's number is a per-machine app setting (chat panel → phone field), env is the fallback
+    const settings = await api("/api/settings").catch(() => ({})) as { phoneNumber?: string };
+    const userNumber = settings.phoneNumber || process.env.USER_PHONE_NUMBER;
+    if (!userNumber) {
+      return { ok: false, error: "No phone number set. Ask the user to add their number in the chat panel's phone field first." };
     }
     const res = await fetch("https://api.vapi.ai/call", {
       method: "POST",

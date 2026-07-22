@@ -56,9 +56,11 @@ in the app at http://localhost:3000.
    `app/api/vapi/tools/route.ts` handles all of these plus `delete_task`.
 4. **Inbound**: buy/attach a free VAPI number → call it. **No number?** Use the
    dashboard's "Talk to assistant" web call button — works for the demo.
-5. **Outbound** ("app calls you"): also set `VAPI_PHONE_NUMBER_ID` and
-   `USER_PHONE_NUMBER` in `mastra/.env`, then tell the chat agent "call me" —
-   it uses the `request_call` tool.
+5. **Outbound** ("app calls you"): set `VAPI_PHONE_NUMBER_ID` in `mastra/.env`,
+   and enter **your own phone number in the chat panel's phone field** (top of
+   the coach chat — stored per-machine in the local DB, so each of us can use
+   our own). Then tell the chat agent "call me" — it uses the `request_call`
+   tool. `USER_PHONE_NUMBER` in `mastra/.env` still works as a fallback.
 
 ⚠️ ngrok URLs change on every restart — just re-run `scripts/setup-vapi.mjs`
 with the new URL (with `VAPI_ASSISTANT_ID` set it updates in place).

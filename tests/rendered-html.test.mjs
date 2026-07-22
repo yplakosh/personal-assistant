@@ -20,6 +20,12 @@ test("defines the Stillday application shell", async () => {
   assert.doesNotMatch(`${page}\n${layout}`, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
 });
 
+test("defers local date formatting until after hydration", async () => {
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /useSyncExternalStore/);
+  assert.match(page, /isHydrated\s*\?\s*dateFormatter\.format\(new Date\(\)\)\s*:\s*""/);
+});
+
 test("includes durable goal and task CRUD", async () => {
   const [goalsRoute, tasksRoute, schema, hosting, packageJson] = await Promise.all([
     readFile(new URL("../app/api/goals/route.ts", import.meta.url), "utf8"),

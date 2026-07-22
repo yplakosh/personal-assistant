@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 type Task = {
   id: string;
@@ -36,6 +36,10 @@ const shortDateFormatter = new Intl.DateTimeFormat("en", {
   day: "numeric",
 });
 
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 async function request<T = Record<string, unknown>>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
     ...init,
@@ -47,6 +51,11 @@ async function request<T = Record<string, unknown>>(url: string, init?: RequestI
 }
 
 export default function Home() {
+  const isHydrated = useSyncExternalStore(
+    subscribeToHydration,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
   const [goals, setGoals] = useState<Goal[]>([]);
   const [activeGoalId, setActiveGoalId] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "open" | "done">("all");
@@ -223,7 +232,7 @@ export default function Home() {
           <span className="brand-mark">s</span>
           <span>stillday</span>
         </a>
-        <p className="today">{dateFormatter.format(new Date())}</p>
+        <p className="today">{isHydrated ? dateFormatter.format(new Date()) : ""}</p>
         <button className="avatar" type="button" aria-label="Your profile">YP</button>
       </header>
 

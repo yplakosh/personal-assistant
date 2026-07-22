@@ -176,3 +176,25 @@ button { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Coach chat (agent) */
+.coach-fab { position: fixed; right: 26px; bottom: 26px; z-index: 40; display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 50% 50% 48% 52% / 54% 44% 56% 46%; background: var(--sage); color: white; font-size: 24px; cursor: pointer; box-shadow: 0 10px 24px rgba(37, 51, 45, 0.22); transition: transform 160ms ease, background 160ms ease; }
+.coach-fab:hover { transform: translateY(-2px); background: var(--sage-dark); }
+.coach-fab.open { background: var(--sage-dark); }
+.coach-panel { position: fixed; right: 26px; bottom: 92px; z-index: 40; display: flex; flex-direction: column; width: min(370px, calc(100vw - 40px)); height: min(520px, calc(100vh - 130px)); border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 24px 48px rgba(37, 51, 45, 0.18); overflow: hidden; }
+.coach-header { display: flex; justify-content: space-between; align-items: start; padding: 20px 20px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.coach-header h2 { margin: 0; font-family: Georgia, serif; font-size: 21px; font-weight: 400; letter-spacing: -0.02em; }
+.coach-log { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 18px; overflow-y: auto; }
+.coach-bubble { margin: 0; max-width: 85%; padding: 10px 14px; border-radius: 15px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+.coach-bubble.coach { align-self: flex-start; background: var(--panel); color: var(--ink); border-bottom-left-radius: 5px; }
+.coach-bubble.user { align-self: flex-end; background: var(--sage); color: white; border-bottom-right-radius: 5px; }
+.coach-bubble.error { background: #f3e3da; color: #8a4b2d; }
+.coach-bubble.thinking { color: var(--muted); }
+.coach-composer { display: flex; gap: 10px; padding: 14px; border-top: 1px solid var(--line); background: var(--white); }
+.coach-composer input { flex: 1; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); outline: none; }
+.coach-composer input:focus { border-color: var(--sage); }
+.coach-composer .icon-button:disabled { opacity: 0.45; cursor: default; transform: none; }
+@media (max-width: 640px) {
+  .coach-panel { right: 12px; bottom: 84px; width: calc(100vw - 24px); }
+  .coach-fab { right: 16px; bottom: 18px; }
+}

@@ -2,6 +2,8 @@
 
 import { FormEvent, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
+import CoachChat from "./components/coach-chat";
+
 type Task = {
   id: string;
   goalId: string;
@@ -385,6 +387,8 @@ export default function Home() {
           </section>
         </div>
       )}
+
+      <CoachChat onDataChanged={() => void loadGoals(activeGoalId || undefined)} />
 
       {message && <div className="toast" role="status">{message}</div>}
       <span className="sr-only">{completedTasks} tasks completed in total</span>

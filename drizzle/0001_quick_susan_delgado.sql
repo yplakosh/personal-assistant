@@ -1,0 +1,1 @@
+CREATE INDEX `tasks_goal_id_idx` ON `tasks` (`goal_id`);

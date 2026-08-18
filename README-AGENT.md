@@ -1,7 +1,6 @@
-# Stillday — Agent chat & voice (parts 2 + 3)
+# Stillday — Agent chat and voice
 
-Part 1 (goals/tasks CRUD + UI) is the Next.js app in the repo root — see `README.md`.
-This doc covers the Mastra coach agent (`mastra/`) and the VAPI voice wiring.
+Setup for the Mastra coach (`mastra/`) and VAPI voice wiring. The goals-and-tasks app lives in the repository root; see `README.md` for product context and local setup.
 
 ## Architecture in one paragraph
 
@@ -65,7 +64,7 @@ in the app at http://localhost:3000.
 ⚠️ ngrok URLs change on every restart — just re-run `scripts/setup-vapi.mjs`
 with the new URL (with `VAPI_ASSISTANT_ID` set it updates in place).
 
-## Demo script (2 min)
+## Demo flow
 
 1. Show the app UI: one goal, a few tasks.
 2. Chat (Mastra Studio): "I finished the landing page, and remind me to email the judges tomorrow."

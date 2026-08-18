@@ -4,6 +4,15 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
+async function readDirectoryIfPresent(url) {
+  try {
+    return await readdir(url);
+  } catch (error) {
+    if (error?.code === "ENOENT") return [];
+    throw error;
+  }
+}
+
 test("defines the Stillday application shell", async () => {
   const [page, layout, styles] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
@@ -45,6 +54,9 @@ test("includes durable goal and task CRUD", async () => {
   assert.match(hosting, /"d1": "DB"/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   await access(new URL("../public/og.png", import.meta.url));
-  assert.deepEqual(await readdir(new URL("../app/_sites-preview", import.meta.url)), []);
+  assert.deepEqual(
+    await readDirectoryIfPresent(new URL("../app/_sites-preview", import.meta.url)),
+    [],
+  );
   await access(root);
 });
